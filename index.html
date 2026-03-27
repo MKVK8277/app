@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; text-align: center; }
+.card {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<h2>🚍 Bus Price Tracker</h2>
+
+<div class="card">
+  <h3 id="price">Loading...</h3>
+</div>
+
+<div class="card">
+  <h3 id="prediction">Predicting...</h3>
+</div>
+
+<script>
+async function load() {
+  let d = await fetch('/data');
+  let data = await d.json();
+
+  let latest = Object.values(data)[0]?.slice(-1)[0];
+
+  if(latest){
+    document.getElementById("price").innerHTML =
+      "Current Price: ₹" + latest.price;
+  }
+
+  let p = await fetch('/prediction');
+  let pred = await p.json();
+
+  document.getElementById("prediction").innerHTML =
+    "Next Prediction: ₹" + pred.prediction;
+}
+
+setInterval(load, 5000);
+</script>
+
+</body>
+</html>
